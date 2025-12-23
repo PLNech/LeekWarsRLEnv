@@ -1,0 +1,28 @@
+log_dir: battle_logs
+scenarios:
+  - name: aggressive_vs_turtle
+    description: >
+      Stress test aggressive tactics versus a defensive turtle to benchmark
+      neural policy changes. Runs multiple repetitions to build statistics.
+    repetitions: 3
+    seed: 2024
+    bots:
+      - name: Aggressor
+        path: src/basic_bot.leek
+        metadata:
+          strategy: aggressive
+      - name: Turtle
+        code: |
+          let me = Fight.getEntity()
+          let enemy = me.getClosestEnemy()
+          if (enemy != null) {
+            me.moveToward(enemy, 2)
+            me.useChip('shield', me)
+          }
+        metadata:
+          strategy: defensive
+    config:
+      max_rounds: 30
+      field:
+        width: 18
+        height: 18

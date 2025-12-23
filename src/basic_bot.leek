@@ -1,0 +1,64 @@
+# Basic LeekBot for RL Testing
+
+## Simple LeekScript AI
+
+This is a basic LeekScript AI that follows a simple strategy:
+1. Move toward the closest enemy
+2. Attack with the first available weapon
+3. Use a chip if available
+
+```
+let me = Fight.getEntity()
+let enemy = me.getClosestEnemy()
+
+// Move toward enemy
+me.moveToward(enemy, 5)
+
+// Equip first weapon
+let weapons = me.getWeapons()
+if (weapons.length > 0) {
+    me.setWeapon(weapons[0])
+}
+
+// Attack enemy
+if (enemy != null) {
+    me.useWeapon(enemy)
+}
+```
+
+## Enhanced LeekBot with More Strategy
+
+This version implements a slightly more sophisticated approach:
+1. Prioritize enemies based on health
+2. Use chips strategically
+3. Avoid unnecessary movement
+
+```
+let me = Fight.getEntity()
+let enemies = me.getEnemies()
+let target = null
+let minHealth = 999999
+
+// Find weakest enemy
+for (let i = 0; i < enemies.length; i++) {
+    let e = enemies[i]
+    if (e.health < minHealth) {
+        minHealth = e.health
+        target = e
+    }
+}
+
+// Move toward target
+if (target != null) {
+    me.moveToward(target, 5)
+    
+    // Equip first weapon
+    let weapons = me.getWeapons()
+    if (weapons.length > 0) {
+        me.setWeapon(weapons[0])
+        
+        // Attack if possible
+        me.useWeapon(target)
+    }
+}
+```

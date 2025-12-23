@@ -1,0 +1,6 @@
+[submodule "libs/leekscript-next"]
+	path = libs/leekscript-next
+	url = https://github.com/leek-wars/leekscript-next.git
+[submodule "libs/leek-wars-generator-next"]
+	path = libs/leek-wars-generator-next
+	url = https://github.com/leek-wars/leek-wars-generator-next.git
